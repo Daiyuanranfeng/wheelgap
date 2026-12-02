@@ -4,6 +4,14 @@ There are three ways to give a coding agent wheelgap: the `check-wheels` skill, 
 [MCP server](mcp.md). For an agent or script that runs the command line itself, the
 [agent recipe](recipes.md#using-wheelgap-from-an-agent-or-script) covers the exit codes and reading `--json`.
 
+## No shell? Read the data API
+
+Fetch `https://wheelgap.github.io/tracker/data/packages/NAME.json` for a public PyPI package. Lowercase `NAME` and replace each run of `-`, `_` or `.` with a single `-`. For example, open [the NumPy record](https://wheelgap.github.io/tracker/data/packages/numpy.json).
+
+`version` is the release scanned and `generated` is the scan time. `results` maps each Python/platform label to its status, such as `"3.13 linux-aarch64": "wheel"`. Read `error` if the lookup failed. `notes` lists workarounds, `changes` lists recent status changes, and `drops` lists releases that lost a wheel.
+
+The tracker refreshes with the nightly scan and covers the latest release of each of the top 5,000 PyPI packages. Use the CLI or MCP for exact pins and lockfile checks. See the [tracker Data API](https://wheelgap.github.io/tracker/api/) for the schema.
+
 ## The check-wheels skill
 
 wheelgap ships a **`check-wheels` skill** that teaches coding agents to run it, read its JSON and suggest fixes. It
