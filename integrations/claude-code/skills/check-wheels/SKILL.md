@@ -12,9 +12,9 @@ wheelgap reads a lockfile and reports, per package and target platform, whether 
 
 Fetch `https://wheelgap.github.io/tracker/data/packages/NAME.json` for a public PyPI package. Lowercase `NAME` and replace each run of `-`, `_` or `.` with a single `-`. For example, open [the NumPy record](https://wheelgap.github.io/tracker/data/packages/numpy.json).
 
-`version` is the release scanned and `generated` is the scan time. `results` maps each Python/platform label to its status, such as `"3.13 linux-aarch64": "wheel"`. Read `error` if the lookup failed. `notes` lists workarounds, `changes` lists recent status changes, and `drops` lists releases that lost a wheel.
+`version` is the release scanned and `generated` is the scan time. `results` maps each Python/platform label to its status, such as `"3.13 linux-aarch64": "wheel"`: `wheel`, `source` (builds from source on install), `missing` (can't install), `unknown` (the lookup failed) or `bundled` (Pyodide only: Pyodide ships its own build, whose version is in `bundled` and may be older than `version`). Results assume glibc 2.36, musl 1.2 and macOS 14; for an older system run the CLI with `--glibc` or `--macos`. Read `error` if the lookup failed. `notes` lists workarounds, `changes` lists recent status changes, and `drops` lists releases that lost a wheel.
 
-The tracker refreshes with the nightly scan and covers the latest release of each of the top 5,000 PyPI packages. Use the CLI or MCP for exact pins and lockfile checks. See the [tracker Data API](https://wheelgap.github.io/tracker/api/) for the schema.
+The tracker refreshes with the nightly scan and covers the latest release of each of the top 5,000 PyPI packages: a 404 means the package isn't among them or the name isn't normalized, and a missing label (Python 3.12, say) means that target isn't scanned. Neither means there's no wheel. Use the CLI or MCP for exact pins and lockfile checks. See the [tracker Data API](https://wheelgap.github.io/tracker/api/) for the schema.
 
 ## If the wheelgap MCP server is available
 
